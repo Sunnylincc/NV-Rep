@@ -2,6 +2,10 @@
 
 NV-Rep is a representation of single neurons for studying selective vulnerability. Each cell is described by the text-derived vectors of its most highly expressed genes, and a small projection head trained with a supervised contrastive loss refines these cell embeddings. This repository contains the model, the code that benchmarks it against scVI, scGPT, scFoundation and GenePT, and the downstream analyses of retinal ganglion cell (RGC) vulnerability, from gene ranking to the selection of transcription factors for knockdown.
 
+<p align="center">
+  <img src="assets/nvrep_overview.png" alt="Overview of NV-Rep: gene summaries and single-cell counts feed the model (gene vectors, stage 1 cell embedding, stage 2 contrastive module), which feeds the evaluation and RGC vulnerability analyses" width="900">
+</p>
+
 ## Repository layout
 
 | Folder | Contents |
