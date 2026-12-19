@@ -1,0 +1,22 @@
+TF,direction,confidence,note
+Ddit3,pro_death,validated_in_RGC,CHOP. Deletion raises RGC survival after optic nerve crush; with Jun deletion survival is near complete
+Jun,pro_death,validated_in_RGC,Deletion raises 14 d RGC survival from about 29% to about 93%
+Atf4,pro_death,validated_in_RGC,Deletion in RGCs protects in models of optic nerve injury and glaucoma
+Trp53,pro_death,published_other_context,p53 and Puma axis drives neuronal apoptosis after axotomy
+Sox11,subtype_dependent,validated_in_RGC,"Promotes axon regeneration in most RGCs but kills alpha RGCs, so its effect depends on the type"
+Klf4,pro_death,published_other_context,Suppresses axon regeneration; deletion improves regeneration
+Klf9,pro_death,published_other_context,Suppresses axon regeneration; knockdown improves regeneration
+Stat3,protective,validated_in_RGC,CNTF and Stat3 signalling supports RGC survival and regeneration
+Creb5,protective,published_other_context,Inhibits neuronal ferroptosis after spinal cord injury
+Arid5a,protective,published_other_context,Promotes axon regeneration
+Smad1,protective,published_other_context,BMP and Smad1 signalling promotes axon growth
+Klf6,protective,published_other_context,Promotes axon regeneration
+Klf7,protective,published_other_context,Promotes axon regeneration
+Ezh2,protective,published_other_context,Promotes axon regeneration
+Atf3,protective,published_other_context,"Injury induced, generally reported as supporting regeneration"
+Tfap2d,protective,published_other_context,"Deletion reduces RGC numbers; also a C36 identity marker, so it is confounded with cell type"
+Hif1a,unknown,unknown,Reported both ways depending on the injury model
+Cebpg,unknown,unknown,Partner of Atf4 in the integrated stress response
+Jund,unknown,unknown,"AP-1 family, direction after optic nerve crush not established"
+Mbd3,unknown,unknown,No established role in RGC injury
+Ebf3,unknown,unknown,No established role in RGC injury
