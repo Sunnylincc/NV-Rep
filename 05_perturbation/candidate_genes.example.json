@@ -1,0 +1,14 @@
+{
+  "candidates": ["GeneA", "GeneB", "GeneC", "GeneD", "GeneE", "GeneF"],
+  "focus_gene": "GeneB",
+  "screen_candidates": ["GeneB", "GeneC", "GeneE", "GeneF", "GeneA", "GeneG", "GeneH", "GeneI"],
+  "overexpression_set": ["GeneE", "GeneF", "GeneH", "GeneI"],
+  "joint_knockdown_set": ["GeneB", "GeneC", "GeneE", "GeneF"],
+  "joint_knockdown_label": "Selected genes (4)",
+  "network_candidates": ["GeneA", "GeneD", "GeneB", "GeneC", "GeneE", "GeneF", "GeneG"],
+  "network_expected_direction": {"GeneA": 1, "GeneD": -1},
+  "network_reported": ["GeneA", "GeneD", "GeneG"],
+  "network_labelled": ["GeneD", "GeneG"],
+  "survival_axis_genes": ["GeneB", "GeneC", "GeneF"],
+  "display_order": ["GeneB", "GeneF", "GeneA", "GeneC", "GeneE", "GeneD"]
+}

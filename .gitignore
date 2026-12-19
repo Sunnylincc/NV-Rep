@@ -1,0 +1,66 @@
+# Python, notebooks, Node
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.virtual_documents/
+node_modules/
+.venv/
+venv/
+venv_gpt/
+
+# Secrets. Never commit API keys; enter them at run time.
+.env
+*.key
+*api_key*
+
+# Input data (large or not ours to redistribute; see README, section Data)
+*.h5ad
+*.loom
+*.pickle
+*.csv.gz
+*.mtx
+*.mtx.gz
+*.npz
+*.npy
+*.pt
+*.ckpt
+*.feather
+*.parquet
+04_tf_analysis/data/*
+!04_tf_analysis/data/tf_literature_direction.csv
+!04_tf_analysis/data/Mus_musculus_TF.txt
+!04_tf_analysis/data/trrust_mouse_net.csv
+
+# Small model outputs that are part of the repository
+!03_gene_ranking/nvrep_rgc_outputs/RGC_NVRep_Z.npy
+!03_gene_ranking/nvrep_rgc_outputs/gene_ranking_sparse_gated_decoder/*.pt
+
+# Run outputs (reference copies are kept in results/)
+02_benchmark/nested_ckpt/
+02_benchmark/slidefigs/
+02_benchmark/chunks/
+02_benchmark/fmplus2*/
+02_benchmark/supp*/
+02_benchmark/res_*.csv
+02_benchmark/nested_*.csv
+02_benchmark/umap_*.csv
+02_benchmark/ablate_*.csv
+02_benchmark/embcmp_*.csv
+02_benchmark/*.png
+02_benchmark/*.pdf
+02_benchmark/*.xlsx
+02_benchmark/pptx/out/
+04_tf_analysis/results/
+03_gene_ranking/full_gene_rgc*/
+03_gene_ranking/panel_BCDE_reproduction/
+
+# Office and OS files
+~$*
+.DS_Store
+Thumbs.db
+
+# Input data folder (see README, section Data)
+/data/
+
+# Gene list of the study, added on publication (see 05_perturbation/candidates.py)
+05_perturbation/candidate_genes.json

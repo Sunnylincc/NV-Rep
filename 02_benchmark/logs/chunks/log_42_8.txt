@@ -1,0 +1,4 @@
+MN (3308, 15274) genes in scGPT vocab: 11772
+scGPT - INFO - match 11772/15274 genes in vocabulary of size 60697.
+Embedding cells:   0%|          | 0/7 [00:00<?, ?it/s]Embedding cells:  14%|█▍        | 1/7 [00:19<01:54, 19.04s/it]Embedding cells:  29%|██▊       | 2/7 [00:37<01:33, 18.73s/it]Embedding cells:  43%|████▎     | 3/7 [00:56<01:14, 18.72s/it]Embedding cells:  57%|█████▋    | 4/7 [01:14<00:55, 18.58s/it]Embedding cells:  71%|███████▏  | 5/7 [01:33<00:37, 18.52s/it]Embedding cells:  86%|████████▌ | 6/7 [01:51<00:18, 18.56s/it]Embedding cells: 100%|██████████| 7/7 [02:03<00:00, 16.42s/it]Embedding cells: 100%|██████████| 7/7 [02:03<00:00, 17.67s/it]
+embedding (108, 512) 124s

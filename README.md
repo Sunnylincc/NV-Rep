@@ -1,99 +1,84 @@
 # NV-Rep
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#license)
-[![Docs](https://img.shields.io/badge/Docs-In%20Progress-0A66C2.svg)](./docs/overview.md)
-[![GitHub stars](https://img.shields.io/badge/Stars-Placeholder-blue.svg)](https://github.com/)
-[![Research Status](https://img.shields.io/badge/Status-Active%20Research-6f42c1.svg)](#)
+NV-Rep is a representation of single neurons for studying selective vulnerability. Each cell is described by the text-derived vectors of its most highly expressed genes, and a small projection head trained with a supervised contrastive loss refines these cell embeddings. This repository contains the model, the code that benchmarks it against scVI, scGPT, scFoundation and GenePT, and the downstream analyses of retinal ganglion cell (RGC) vulnerability, from gene ranking to the selection of transcription factors for knockdown.
 
-**NV-Rep** is a research framework for biologically grounded representation learning in single-cell transcriptomics. It integrates large language model (LLM)-derived gene embeddings, biologically informed cell representations, and supervised contrastive learning to resolve neuronal subtype heterogeneity and selective vulnerability from limited and imbalanced datasets.
+## Repository layout
 
-## Key Features
+| Folder | Contents |
+|---|---|
+| `nvrep/` | The model as a small Python package (stage 1 cell embedding, stage 2 contrastive module, choice of K inside the training cells) |
+| `examples/` | `run_nvrep.py`, a minimal example on any .h5ad file with labels |
+| `tests/` | `check_nvrep_matches_benchmark.py`, which confirms that `nvrep/` gives the benchmark's results |
+| `01_prep/` | Gene vectors from text (GenePT ada-002 conversion, open-source encoders), scFoundation embeddings |
+| `02_benchmark/` | Leak-free benchmark on motor neurons (MN) and RGCs, nested choice of K, module experiments, compute cost, figures and slide builders. See `02_benchmark/README.md` |
+| `03_gene_ranking/` | Ranking of genes along the NV-Rep vulnerability axis in four RGC types and the gene-ranking figure panels. See `03_gene_ranking/README.md` |
+| `04_tf_analysis/` | Transcription factors that separate susceptible from resilient RGC types across 43 types and the optic nerve crush time course. See `04_tf_analysis/README.md` |
+| `05_perturbation/` | In silico knockout and overexpression of candidate genes in NV-Rep, genome-wide screens, regulon screen and the perturbation figures. See `05_perturbation/README.md` |
+| `06_cross_species/` | Benchmark of the NV-Rep module on human, macaque and marmoset RGCs (within-species cross-validation, Colab notebooks). See `06_cross_species/README.md` |
+| `Embedding Generation.ipynb`, `Contrastive Learning.ipynb` | The original notebooks for gene and cell embedding generation and for contrastive training |
+| `environment/` | Package versions for each environment and SHA-256 checksums of the input files |
 
-- **LLM-derived gene semantics** from curated gene descriptions (e.g., NCBI Gene).
-- **Expression-aware cell representations** built by aggregating embeddings from top expressed genes.
-- **Dual biological views** via full transcriptome and housekeeping-filtered representations.
-- **Supervised contrastive refinement** for label-aware embedding structuring.
-- **Downstream-ready embeddings** for classification, label transfer, visualization, and robustness analysis.
+## Installation
 
-## Method Overview
-
-1. Retrieve textual gene descriptions.
-2. Encode gene descriptions with pretrained LLMs into dense vectors.
-3. Select top expressed genes per cell and aggregate gene vectors into an initial cell embedding.
-4. Construct two biological views:
-   - Full transcriptome-informed view
-   - Housekeeping-filtered view
-5. Refine embedding space with contrastive learning.
-6. Evaluate learned representations on subtype discrimination and vulnerability-oriented tasks.
-
-## Architecture Diagram (Mermaid)
-
-```mermaid
-flowchart TD
-    A["scRNA-seq expression matrix"] --> B["Top expressed gene selection"]
-    B --> C["Gene description retrieval (e.g., NCBI Gene)"]
-    C --> D["LLM-based gene embedding"]
-    D --> E["Cell embedding aggregation"]
-    E --> F["Biological view construction"]
-    F --> F1["Full transcriptome view"]
-    F --> F2["Housekeeping-filtered view"]
-    F1 --> G["Supervised contrastive learning"]
-    F2 --> G
-    G --> H["Refined cell embedding space"]
-    H --> I["Downstream tasks"]
-    I --> I1["Cell subtype classification"]
-    I --> I2["Label transfer"]
-    I --> I3["UMAP visualization"]
-    I --> I4["Robustness evaluation"]
-```
-
-## Repository Structure
-
-```text
-NV-Rep/
-├── README.md
-├── LICENSE
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── CODE_OF_CONDUCT.md
-├── assets/
-│   ├── architecture_diagram.md
-│   └── architecture_mermaid.md
-├── configs/
-│   └── default.yaml
-├── docs/
-│   ├── overview.md
-│   ├── method.md
-│   ├── data.md
-│   └── experiments.md
-└── notebooks/
-    └── demo.ipynb
-```
-
-## Installation (Placeholder)
+Python 3.11 or later, CPU only. The model itself needs only numpy, scipy, scikit-learn, torch and anndata.
 
 ```bash
-# TODO: provide package and environment setup instructions
+git clone https://github.com/Sunnylincc/NV-Rep.git
+cd NV-Rep
+python -m venv venv
+venv/bin/pip install -r environment/requirements_main.txt      # benchmark and model
+venv/bin/pip install -r environment/requirements_tf.txt        # transcription factor analysis
 ```
 
-## Quick Start (Placeholder)
+scGPT needs its own environment (`environment/requirements_scgpt.txt`), and pySCENIC and CellOracle are installed by their shell scripts in `04_tf_analysis/`.
+
+## Quick start
 
 ```bash
-# TODO: provide end-to-end demo commands for NV-Rep pipeline
+python examples/run_nvrep.py --h5ad cells.h5ad --label cell_type \
+    --vectors genept_ada_subset.npy --genes genept_ada_subset_genes.txt
 ```
 
-## Datasets
+```python
+from nvrep import NVRep, load_gene_vectors, knn_predict
+gv, gidx = load_gene_vectors("genept_ada_subset.npy", "genept_ada_subset_genes.txt")
+model = NVRep(gv, gidx, seed=42)              # K is chosen by 5-fold CV inside the training cells
+Z = model.fit_transform(counts, genes, labels, train_idx)
+pred, prob, classes = knn_predict(Z, labels, train_idx, test_idx)
+```
 
-NV-Rep is designed for single-cell RNA-seq datasets with emphasis on neuronal subtype heterogeneity and selective vulnerability analyses. Planned benchmark collections include curated GEO datasets spanning healthy and disease-relevant neuronal populations, with attention to class imbalance and cross-cohort transfer settings.
+`counts` is a cells by genes matrix of raw counts. Only the training cells are used to choose K and to train the module. On the RGC data, `nvrep/` reproduces the nested results of the benchmark exactly (same K, same inner scores, same test accuracy), as `tests/check_nvrep_matches_benchmark.py` confirms once the benchmark result tables are in place.
 
-## Evaluation Metrics
+## Method in brief
 
-- Classification Accuracy
-- Macro/Weighted F1 Score
-- Cohen's Kappa
-- kNN Purity in embedding space
-- Bootstrap-based confidence intervals for robustness
+1. Gene vectors. Each gene's NCBI summary is embedded with a text encoder (OpenAI text-embedding-ada-002 through GenePT, or an open-source encoder such as BGE-large with `01_prep/text_encoder_genevec.ipynb`).
+2. Stage 1. For each cell, the top K genes by log-normalized expression are averaged, weighted by expression. A second view leaves out housekeeping-like genes (detected in at least 90% of cells).
+3. Stage 2. A projection head (512 then 128 units) is trained on the two views with a supervised contrastive loss on the labelled training cells only, with early stopping on 10% of them.
+4. K is chosen from 5, 10, 20, 50, 100 and 200 by cross-validation inside the training cells (leave-one-subtype-out for the held-out subtype task).
+5. Evaluation uses KNN (k = 10, cosine) on stratified 80/20 splits over five seeds, and leave-one-subtype-out for vulnerability.
+
+## Data
+
+| Dataset | Source |
+|---|---|
+| Mouse motor neurons (α and γ; 3,308 cells) | available from the authors |
+| RGC types C22, C28, C33, C35, C36, C43 (575 cells after QC) and C28, C33, C36, C43 (351 cells) | derived from Tran et al. (2019), GEO GSE137398; processed files available from the authors |
+| RGC optic nerve crush time course and atlas | GEO GSE137398 and GSE133382 (downloaded by `04_tf_analysis/01_download_GEO.py`); type labels from Single Cell Portal SCP509 |
+| Human, macaque and marmoset RGCs (853, 969 and 787 cells) | Hahn et al. (2023), Single Cell Portal SCP3480, GEO GSE237204 |
+| GenePT ada-002 gene vectors | Zenodo record 10833191 |
+| scGPT whole-human and brain checkpoints | official scGPT release |
+| scFoundation 01B-resolution checkpoint | official scFoundation release |
+
+Input data are not tracked by git. Place them under `data/` (layout in `02_benchmark/README.md`, section 2) or point `NVREP_UPLOADS` to their folder.
+
+## Code availability
+
+All code used in this study is available at https://github.com/Sunnylincc/NV-Rep. The repository contains the NV-Rep model, the scripts to select K by nested cross-validation and run all baseline comparisons, the gene-ranking and transcription factor analyses, and the code to regenerate every figure and table. Result tables are held back from this release and will be added on publication. An archived version of the release used for the manuscript will be deposited at Zenodo on publication. Precomputed scGPT embeddings are too large for the repository and are available from the corresponding author upon request.
+
+## Citation
+
+If you use NV-Rep, please cite the accompanying manuscript (citation to be added on publication).
 
 ## License
 
-This project is released under the MIT License. See [LICENSE](LICENSE).
+MIT, see `LICENSE`.
